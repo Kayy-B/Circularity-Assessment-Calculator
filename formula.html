@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Formula - Circularity Assessment Calculator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f3;
+    margin: 0;
+    padding: 14px;
+}
+
+/* ---------- TOP BAR ---------- */
+.top-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2f5d3a;
+}
+
+.nav-btn {
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.nav-btn:hover {
+    background: #333;
+}
+
+.nav-btn.active {
+    background: #2f5d3a;
+    border-color: #2f5d3a;
+}
+
+.right-nav {
+    display: flex;
+    gap: 8px;
+}
+
+/* ---------- CONTENT ---------- */
+.container {
+    max-width: 1300px;
+    margin: auto;
+}
+
+.block {
+    background: #fff;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.block h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #2f5d3a;
+}
+
+.block h3 {
+    margin: 10px 0 4px;
+    font-size: 15px;
+    color: #1b4d2e;
+}
+
+.block p {
+    margin: 2px 0;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.formula {
+    background: #f1f4f1;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    margin: 6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar">
+    <a href="index.html" class="nav-btn">HOME</a>
+    <div class="title">Circularity Assessment Calculator | Formula</div>
+    <div class="right-nav">
+        <a href="formula.html" class="nav-btn">FORMULA</a>
+        <a href="definition.html" class="nav-btn">DEFINITION</a>
+        <a href="disclaimer.html" class="nav-btn">DISCLAIMER</a>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ================= MATERIAL ================= -->
+<div class="block">
+<h2>Material Score (MS)</h2>
+
+<div class="formula">
+MS = 0.40·RC + 0.40·MRR + 0.20·(1 − WD / MI)·100
+</div>
+
+<p>
+RC = Recycled Content (%), MRR = Material Recovery Rate (%),<br>
+WD = Waste to Disposal (tons), MI = Material Input (tons)
+</p>
+
+<h3>Example</h3>
+<p>
+RC = 45, MRR = 6, MI = 500, WD = 9
+</p>
+
+<div class="formula">
+Waste Score = (1 − 9 / 500)·100 = 98.2<br>
+MS = (0.40·45) + (0.40·6) + (0.20·98.2) = 40
+</div>
+</div>
+
+<!-- ================= PRODUCT ================= -->
+<div class="block">
+<h2>Product Score (PS)</h2>
+
+<p>Reference lifespan = <strong>15 years</strong></p>
+
+<div class="formula">
+PS = 0.35·min(PL/15, 1)·100 + 0.25·(D·10) + 0.20·(Rp·10) + 0.20·(Rc·10)
+</div>
+
+<p>
+PL = Product Lifespan (years), D = Durability (1–10),<br>
+Rp = Repairability (1–10), Rc = Recyclability (1–10)
+</p>
+
+<h3>Example</h3>
+<p>
+PL = 5, D = 5, Rp = 5, Rc = 5
+</p>
+
+<div class="formula">
+Lifespan Score = (5 / 15)·100 = 33.3<br>
+PS = (0.35·33.3) + (0.25·50) + (0.20·50) + (0.20·50) = 44
+</div>
+</div>
+
+<!-- ================= BUSINESS ================= -->
+<div class="block">
+<h2>Business Score (BS)</h2>
+
+<div class="formula">
+BS = 0.35·CR + 0.25·SB + 0.20·(SI·10) + 0.20·II
+</div>
+
+<p>
+CR = Circular Revenue (%), SB = Service-based Share (%),<br>
+SI = Sharing Integration (1–10), II = Innovation Investment (%)
+</p>
+
+<h3>Example</h3>
+<p>
+CR = 40, SB = 30, SI = 5, II = 10
+</p>
+
+<div class="formula">
+Sharing Score = 5·10 = 50<br>
+BS = (0.35·40) + (0.25·30) + (0.20·50) + (0.20·10) = 34
+</div>
+</div>
+
+<!-- ================= FINAL ================= -->
+<div class="block">
+<h2>Final Circularity Score (FCS)</h2>
+
+<div class="formula">
+FCS = 0.40·MS + 0.35·PS + 0.25·BS
+</div>
+
+<h3>Example</h3>
+<p>
+MS = 40, PS = 44, BS = 34
+</p>
+
+<div class="formula">
+FCS = (0.40·40) + (0.35·44) + (0.25·34) = 40%
+</div>
+
+<p>
+A score of <strong>40%</strong> corresponds to the <strong>Developing</strong> circularity maturity level.
+</p>
+</div>
+
+</div>
+
+</body>
+</html>
