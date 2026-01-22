@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Circularity Assessment Calculator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f3;
+    margin: 0;
+    padding: 14px;
+}
+
+/* ---------- TOP BAR ---------- */
+.top-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2f5d3a;
+}
+
+.nav-btn {
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.right-nav {
+    display: flex;
+    gap: 8px;
+}
+
+/* ---------- LAYOUT ---------- */
+.container {
+    max-width: 1300px;
+    margin: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: #2f5d3a;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+}
+
+label {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+input {
+    width: 100%;
+    padding: 6px;
+    font-size: 13px;
+    box-sizing: border-box; /* ✅ FIX */
+}
+
+
+.score {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #1b4d2e;
+}
+
+/* ---------- TOOLTIP ---------- */
+.info-icon {
+    color: #000;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    border-radius: 100%;
+    text-align: center;
+    line-height: 16px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tooltip {
+    position: absolute;
+    max-width: 240px;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    display: none;
+    pointer-events: none; /* 🔴 THIS FIXES YOUR ISSUE */
+}
+
+/* ---------- CONTRIBUTION BARS ---------- */
+.contrib {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.contrib-row {
+    margin-bottom: 10px;
+}
+
+.contrib-label {
+    margin-bottom: 3px;
+    font-size: 13px;
+}
+
+.bar {
+    background: #e6e6e6;
+    height: 18px;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 9px;
+}
+
+.good { background: #2ecc71; }
+.medium { background: #f39c12; }
+.bad { background: #c0392b; }
+
+/* ---------- FINAL ---------- */
+.result {
+    background: #fff;
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.result-explanation {
+    margin-top: 12px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+}
+
+.final-result {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1b4d2e;
+}
+
+/* ---------- FORMULA BOXES ---------- */
+.formula-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.formula-box {
+    border: 2px solid #000;
+    padding: 10px 12px;
+    background: #fff;
+}
+
+.formula-box h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <a href="index.html" class="nav-btn">HOME</a>
+    <div class="title">Circularity Assessment Calculator | Home</div>
+    <div class="right-nav">
+        <a href="formula.html" class="nav-btn">FORMULA</a>
+        <a href="definition.html" class="nav-btn">DEFINITION</a>
+        <a href="disclaimer.html" class="nav-btn">DISCLAIMER</a>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="grid">
+
+<!-- MATERIAL -->
+<div class="card">
+<h2>Material Flows & Resource Efficiency</h2>
+<div class="form-grid">
+
+<div>
+<label>Material Input
+<span class="info-icon" data-tip="Total material used annually, including virgin and recycled inputs.">ⓘ</span>
+</label>
+<input id="mi" type="number" value="500">
+</div>
+
+<div>
+<label>Recycled Content (%)
+<span class="info-icon" data-tip="Share of recycled material in total input. Higher is better.">ⓘ</span>
+</label>
+<input id="rc" type="number" value="45">
+</div>
+
+<div>
+<label>Recovery Rate (%)
+<span class="info-icon" data-tip="Percentage of material recovered after use for reuse or recycling.">ⓘ</span>
+</label>
+<input id="mrr" type="number" value="6">
+</div>
+
+<div>
+<label>Waste to Disposal
+<span class="info-icon" data-tip="Material sent to landfill or incineration. Lower is better.">ⓘ</span>
+</label>
+<input id="wd" type="number" value="9">
+</div>
+
+</div>
+
+<div class="score" id="materialScore"></div>
+
+<div class="contrib">
+<div class="contrib-row">
+<div class="contrib-label" id="mat_rc_label"></div>
+<div class="bar"><div class="fill" id="mat_rc_fill"></div></div>
+</div>
+<div class="contrib-row">
+<div class="contrib-label" id="mat_mrr_label"></div>
+<div class="bar"><div class="fill" id="mat_mrr_fill"></div></div>
+</div>
+<div class="contrib-row">
+<div class="contrib-label" id="mat_waste_label"></div>
+<div class="bar"><div class="fill" id="mat_waste_fill"></div></div>
+</div>
+</div>
+</div>
+
+<!-- PRODUCT -->
+<div class="card">
+<h2>Product Lifecycle & Design</h2>
+<div class="form-grid">
+
+<div>
+<label>Lifespan (years)
+<span class="info-icon" data-tip="Expected functional lifetime. ≥14 years is considered strong.">ⓘ</span>
+</label>
+<input id="pl" type="number" value="10">
+</div>
+
+<div>
+<label>Durability (1–10)
+<span class="info-icon" data-tip="Resistance to wear, fatigue, and failure.">ⓘ</span>
+</label>
+<input id="dur" type="number" value="5">
+</div>
+
+<div>
+<label>Repairability (1–10)
+<span class="info-icon" data-tip="Ease of disassembly, repair, and maintenance.">ⓘ</span>
+</label>
+<input id="rep" type="number" value="10">
+</div>
+
+<div>
+<label>Recyclability (1–10)
+<span class="info-icon" data-tip="Ease of recovering materials at end-of-life.">ⓘ</span>
+</label>
+<input id="rec" type="number" value="5">
+</div>
+
+</div>
+
+<div class="score" id="productScore"></div>
+
+<div class="contrib">
+<div class="contrib-row">
+<div class="contrib-label" id="prod_ls_label"></div>
+<div class="bar"><div class="fill" id="prod_ls_fill"></div></div>
+</div>
+<div class="contrib-row">
+<div class="contrib-label" id="prod_dur_label"></div>
+<div class="bar"><div class="fill" id="prod_dur_fill"></div></div>
+</div>
+<div class="contrib-row">
+<div class="contrib-label" id="prod_rep_label"></div>
+<div class="bar"><div class="fill" id="prod_rep_fill"></div></div>
+</div>
+<div class="contrib-row">
+<div class="contrib-label" id="prod_rec_label"></div>
+<div class="bar"><div class="fill" id="prod_rec_fill"></div></div>
+</div>
+</div>
+</div>
+
+<!-- BUSINESS -->
+<div class="card">
+<h2>Business Model & Innovation</h2>
+<div class="form-grid">
+
+<div>
+<label>Circular Revenue (%)
+<span class="info-icon" data-tip="Revenue from circular products, services, or models.">ⓘ</span>
+</label>
+<input id="cr" type="number" value="40">
+</div>
+
+<div>
+<label>Service-based (%)
+<span class="info-icon" data-tip="Share of service-based offerings instead of product sales.">ⓘ</span>
+</label>
+<input id="so" type="number" value="30">
+</div>
+
+<div>
+<label>Sharing (1–10)
+<span class="info-icon" data-tip="Use of sharing, leasing, or platform-based models.">ⓘ</span>
+</label>
+<input id="se" type="number" value="5">
+</div>
+
+<div>
+<label>Innovation Invest (%)
+<span class="info-icon" data-tip="Investment in circular R&D, pilots, and innovation.">ⓘ</span>
+</label>
+<input id="ii" type="number" value="10">
+</div>
+
+</div>
+
+<div class="score" id="businessScore"></div>
+
+<div class="contrib">
+<div class="contrib-row">
+<div class="contrib-label" id="bus_cr_label"></div>
+<div class="bar"><div class="fill" id="bus_cr_fill"></div></div>
+</div>
+<div class="contrib-row">
+<div class="contrib-label" id="bus_so_label"></div>
+<div class="bar"><div class="fill" id="bus_so_fill"></div></div>
+</div>
+<div class="contrib-row">
+<div class="contrib-label" id="bus_se_label"></div>
+<div class="bar"><div class="fill" id="bus_se_fill"></div></div>
+</div>
+<div class="contrib-row">
+<div class="contrib-label" id="bus_ii_label"></div>
+<div class="bar"><div class="fill" id="bus_ii_fill"></div></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="result">
+    <div class="final-result" id="finalResult"></div>
+<p><b>How to read the results:</b>
+Bar length shows how well each factor performs on a 0–100 scale.
+Bar color shows how far the input value is from an ideal circular value:
+GREEN = close to ideal,
+ORANGE = moderate gap,
+RED = far from ideal.
+</p>
+
+<p><b>How points are calculated:</b>
+Each input is first converted to a 0–100 score and compared against an ideal value of 100.
+A weight is then applied to show how far the input is from the ideal case and how much it
+influences the final circularity score. The displayed points represent this distance from
+the ideal circular state.
+</p>
+
+    </div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+const REF_LIFE = 15;
+const clamp = v => Math.max(0, Math.min(100, v));
+const el = id => document.getElementById(id);
+const tooltip = el("tooltip");
+
+/* ---------- TOOLTIP LOGIC ---------- */
+document.querySelectorAll(".info-icon").forEach(icon => {
+
+    icon.addEventListener("mouseenter", () => {
+        tooltip.innerText = icon.dataset.tip;
+        tooltip.style.display = "block";
+
+        const r = icon.getBoundingClientRect();
+        const padding = 8;
+
+        tooltip.style.top = `${r.bottom + window.scrollY + padding}px`;
+        tooltip.style.left = `${r.left}px`;
+    });
+
+    icon.addEventListener("mouseleave", () => {
+        tooltip.style.display = "none";
+    });
+
+});
+
+/* ---------- CALCULATION ---------- */
+function color(loss){
+    const a = Math.abs(loss);
+    if(a < 7) return "good";
+    if(a < 20) return "medium";
+    return "bad";
+}
+
+function draw(label, fill, name, loss, perf){
+    el(label).innerText = `${name}: −${Math.abs(loss).toFixed(1)} pts`;
+    el(fill).style.width = `${perf}%`;
+    el(fill).className = `fill ${color(loss)}`;
+}
+
+function calculate(){
+
+const mi=+el("mi").value, rc=+el("rc").value, mrr=+el("mrr").value, wd=+el("wd").value;
+const wasteScore = mi>0 ? clamp((1-wd/mi)*100):0;
+const MS = 0.4*rc + 0.4*mrr + 0.2*wasteScore;
+el("materialScore").innerText = `Material Score: ${MS.toFixed(0)}`;
+
+draw("mat_rc_label","mat_rc_fill","Recycled Content",0.4*(rc-100),rc);
+draw("mat_mrr_label","mat_mrr_fill","Recovery Rate",0.4*(mrr-100),mrr);
+draw("mat_waste_label","mat_waste_fill","Waste",0.2*(wasteScore-100),wasteScore);
+
+const pl=+el("pl").value, d=+el("dur").value, rp=+el("rep").value, rc2=+el("rec").value;
+const ls=clamp(pl/REF_LIFE*100);
+const PS=0.35*ls+0.25*d*10+0.2*rp*10+0.2*rc2*10;
+el("productScore").innerText = `Product Score: ${PS.toFixed(0)}`;
+
+draw("prod_ls_label","prod_ls_fill","Lifespan",0.35*(ls-100),ls);
+draw("prod_dur_label","prod_dur_fill","Durability",0.25*(d*10-100),d*10);
+draw("prod_rep_label","prod_rep_fill","Repairability",0.2*(rp*10-100),rp*10);
+draw("prod_rec_label","prod_rec_fill","Recyclability",0.2*(rc2*10-100),rc2*10);
+
+const cr=+el("cr").value, so=+el("so").value, se=+el("se").value, ii=+el("ii").value;
+const BS=0.35*cr+0.25*so+0.2*se*10+0.2*ii;
+el("businessScore").innerText = `Business Score: ${BS.toFixed(0)}`;
+
+draw("bus_cr_label","bus_cr_fill","Circular Revenue",0.35*(cr-100),cr);
+draw("bus_so_label","bus_so_fill","Service-based",0.25*(so-100),so);
+draw("bus_se_label","bus_se_fill","Sharing",0.2*(se*10-100),se*10);
+draw("bus_ii_label","bus_ii_fill","Innovation",0.2*(ii-100),ii);
+
+const F=0.4*MS+0.35*PS+0.25*BS;
+let lvl="Linear";
+if(F>30)lvl="Developing";
+if(F>50)lvl="Transitioning";
+if(F>70)lvl="Circular";
+if(F>85)lvl="Regenerative";
+el("finalResult").innerText=`${F.toFixed(0)}% — ${lvl}`;
+}
+
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",calculate));
+calculate();
+</script>
+
+</body>
+</html>
